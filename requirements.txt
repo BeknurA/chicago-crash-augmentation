@@ -1,0 +1,12 @@
+# Install PyTorch with CUDA support first, using the command from https://pytorch.org/get-started/locally/
+numpy
+pandas
+pyarrow
+scikit-learn
+imbalanced-learn
+xgboost
+lightgbm
+ctgan
+matplotlib
+joblib
+jupyterlab
