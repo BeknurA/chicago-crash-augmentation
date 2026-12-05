@@ -24,7 +24,7 @@ def result_dirs(workdir: Path, target: str):
     cap = "cap150k"
     prec = "p0.15" if target == "severe" else "p0.02"
     v3 = f"v3_{target}_2018_noposthoc_{cap}_{prec}"
-    names = [v3, f"ctgan_ep300_{v3}", f"stage3_ep300_{v3}", f"tvae_ep300_{v3}"]
+    names = [v3, f"ctgan_ep300_{v3}", f"stage3_ep300_{v3}", f"tvae_ep300_{v3}", f"rob_{v3}"]
     return [workdir / "results" / n for n in names if (workdir / "results" / n).exists()]
 
 
@@ -82,6 +82,7 @@ def main():
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--only", default=None, help="comma-separated methods A to compare (default: all)")
     args = ap.parse_args()
 
     dirs = result_dirs(Path(args.workdir), args.target)
@@ -89,10 +90,13 @@ def main():
     idx = index_predictions(dirs)
     methods = sorted({m for _, m in idx})
     pairs = [(m, "no_aug") for m in methods if m != "no_aug"]
-    pairs += [("smotenc_rus_r0.25", "rus_cap")]
+    pairs += [("smotenc_rus_r0.25", "rus_cap"), ("smotenc_full_r0.1_catnative", "no_aug_catnative")]
     for r in ["0.03", "0.1", "0.25"]:
         pairs += [(f"ctgan2_aug_r{r}", f"ctgan_aug_r{r}"), (f"tvae_aug_r{r}", f"ctgan_aug_r{r}"),
                   (f"ctgan2pos_aug_r{r}", f"ctgan2_aug_r{r}")]
+    if args.only:
+        keep = set(args.only.split(","))
+        pairs = [(a, b) for a, b in pairs if a in keep]
     jobs = [(mo, a, b, idx[(mo, a)], idx[(mo, b)]) for mo in MODELS for a, b in pairs
             if (mo, a) in idx and (mo, b) in idx and set(idx[(mo, a)]) & set(idx[(mo, b)])]
 
