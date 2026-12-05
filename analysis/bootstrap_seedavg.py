@@ -91,7 +91,8 @@ def main():
     pairs = [(m, "no_aug") for m in methods if m != "no_aug"]
     pairs += [("smotenc_rus_r0.25", "rus_cap")]
     for r in ["0.03", "0.1", "0.25"]:
-        pairs += [(f"ctgan2_aug_r{r}", f"ctgan_aug_r{r}"), (f"tvae_aug_r{r}", f"ctgan_aug_r{r}")]
+        pairs += [(f"ctgan2_aug_r{r}", f"ctgan_aug_r{r}"), (f"tvae_aug_r{r}", f"ctgan_aug_r{r}"),
+                  (f"ctgan2pos_aug_r{r}", f"ctgan2_aug_r{r}")]
     jobs = [(mo, a, b, idx[(mo, a)], idx[(mo, b)]) for mo in MODELS for a, b in pairs
             if (mo, a) in idx and (mo, b) in idx and set(idx[(mo, a)]) & set(idx[(mo, b)])]
 

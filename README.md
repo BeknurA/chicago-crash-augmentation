@@ -15,7 +15,7 @@ The study asks two questions:
 |---|---|
 | Baselines | no augmentation; class weighting; random undersampling of the majority class |
 | Interpolation | SMOTE-NC (with and without undersampling); ADASYN |
-| Generative | CTGAN; CTGAN with consistency constraints (valid categorical codes, beat-consistent coordinates); TVAE |
+| Generative | CTGAN; CTGAN with consistency constraints (valid categorical codes, beat-consistent coordinates, coordinates drawn from all or only from severe crashes in the beat); TVAE |
 | Settings | synthetic share after augmentation r ∈ {0.03, 0.1, 0.25}; positive-only train-synthetic, test-real (TSTR) |
 
 Classifiers: XGBoost, LightGBM and logistic regression with fixed hyperparameters; three random seeds;
@@ -42,6 +42,8 @@ notebooks/
   04_ctgan_constrained_adasyn.ipynb   constrained CTGAN, ADASYN, synthetic-data quality for all generators
   05_tvae.ipynb                       TVAE trained on positives
   06_results_viewer.ipynb             tables and figures from saved results
+  07_random_split_check.ipynb         robustness check with a stratified random instead of a temporal split
+  08_robustness_checks.ipynb          moderate class weights and native categorical handling in XGBoost
 analysis/
   bootstrap_seedavg.py                seed-averaged paired bootstrap of PR-AUC differences
 scripts/
@@ -72,7 +74,7 @@ can be restarted.
 2. `02_ctgan.ipynb`
 3. `05_tvae.ipynb`
 4. `04_ctgan_constrained_adasyn.ipynb` (also computes synthetic-data quality for CTGAN and TVAE)
-5. `03_ctgan_diagnostics.ipynb` and `06_results_viewer.ipynb`
+5. `03_ctgan_diagnostics.ipynb`, `06_results_viewer.ipynb`, `07_random_split_check.ipynb` and `08_robustness_checks.ipynb`
 6. Statistical comparison:
 
 ```bash
