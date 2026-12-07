@@ -1,0 +1,10 @@
+model,A,B,n_seeds,delta,ci_low,ci_high,significant
+xgb,cw_3,no_aug,3,-0.0008,-0.0023,0.0008,False
+xgb,cw_sqrt,no_aug,3,-0.0009,-0.0028,0.001,False
+xgb,no_aug_catnative,no_aug,3,-0.0004,-0.0028,0.002,False
+xgb,smotenc_full_r0.1_catnative,no_aug,3,-0.02,-0.0256,-0.0141,True
+xgb,smotenc_full_r0.1_catnative,no_aug_catnative,3,-0.0196,-0.0257,-0.0141,True
+lgbm,cw_3,no_aug,3,0.0003,-0.002,0.0023,False
+lgbm,cw_sqrt,no_aug,3,-0.0003,-0.0031,0.0027,False
+logreg,cw_3,no_aug,3,-0.0005,-0.0014,0.0003,False
+logreg,cw_sqrt,no_aug,3,-0.0013,-0.0024,-0.0001,True
